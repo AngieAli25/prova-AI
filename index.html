@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Da Mario — Pizzeria a Rivoli</title>
+<meta name="description" content="Da Mario, la pizzeria di famiglia a Rivoli. Impasto a lunga lievitazione, forno a legna e ingredienti del territorio. Prenota il tuo tavolo.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,800;1,9..144,400;1,9..144,600&family=Mulish:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --pomodoro:#C5362B;
+    --pomodoro-scuro:#9E2820;
+    --crema:#FBF1DD;
+    --crema-scura:#F3E3C5;
+    --basilico:#3F6B43;
+    --basilico-scuro:#2E5234;
+    --carbone:#2A1D17;
+    --testo:#3A2A22;
+    --ombra:rgba(80,40,20,.16);
+    --r:clamp(1.1rem,3vw,1.6rem);
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    font-family:'Mulish',sans-serif;
+    color:var(--testo);
+    background:var(--crema);
+    line-height:1.65;
+    font-size:17px;
+    overflow-x:hidden;
+  }
+  /* grana di fondo */
+  body::before{
+    content:"";position:fixed;inset:0;pointer-events:none;z-index:9999;opacity:.04;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+  h1,h2,h3{font-family:'Fraunces',serif;line-height:1.05;font-weight:800;color:var(--carbone)}
+  .em{font-style:italic;font-weight:600;color:var(--pomodoro)}
+  img{max-width:100%;display:block}
+  a{color:inherit;text-decoration:none}
+  .wrap{width:min(1120px,92%);margin-inline:auto}
+
+  /* ---------- NAV ---------- */
+  header{
+    position:sticky;top:0;z-index:100;
+    background:rgba(42,29,23,.92);
+    backdrop-filter:blur(10px);
+    border-bottom:1px solid rgba(251,241,221,.1);
+  }
+  .nav{display:flex;align-items:center;justify-content:space-between;padding:.85rem 0}
+  .logo{font-family:'Fraunces',serif;font-weight:800;font-size:1.5rem;color:var(--crema);letter-spacing:-.01em;display:flex;align-items:center;gap:.5rem}
+  .logo small{font-size:.62rem;letter-spacing:.22em;text-transform:uppercase;color:#7Fae84;font-family:'Mulish';font-weight:800}
+  .menu-links{display:none;gap:2rem;font-weight:700;font-size:.92rem}
+  .menu-links a{position:relative;color:var(--crema-scura);transition:color .2s}
+  .menu-links a:hover{color:#fff}
+  .menu-links a::after{content:"";position:absolute;left:0;bottom:-4px;height:2px;width:0;background:var(--pomodoro);transition:width .25s}
+  .menu-links a:hover::after{width:100%}
+  .btn{
+    display:inline-flex;align-items:center;gap:.5rem;
+    background:var(--pomodoro);color:var(--crema);
+    padding:.7rem 1.3rem;border-radius:999px;font-weight:800;font-size:.92rem;
+    box-shadow:0 6px 18px rgba(197,54,43,.32);transition:transform .2s,box-shadow .2s,background .2s;
+    border:none;cursor:pointer;
+  }
+  .btn:hover{transform:translateY(-2px);box-shadow:0 10px 26px rgba(197,54,43,.4);background:var(--pomodoro-scuro)}
+  .btn-verde{background:var(--basilico);box-shadow:0 6px 18px rgba(63,107,67,.3)}
+  .btn-verde:hover{background:var(--basilico-scuro);box-shadow:0 10px 26px rgba(63,107,67,.4)}
+
+  /* ---------- HERO ---------- */
+  .hero{position:relative;padding:3.5rem 0 4rem;overflow:hidden}
+  .hero::after{
+    content:"";position:absolute;width:340px;height:340px;right:-120px;top:-80px;
+    background:radial-gradient(circle,var(--crema-scura),transparent 70%);z-index:0;
+  }
+  .hero-grid{position:relative;z-index:1;display:grid;gap:2.2rem}
+  .kicker{display:inline-flex;align-items:center;gap:.55rem;font-weight:800;letter-spacing:.16em;text-transform:uppercase;font-size:.72rem;color:var(--basilico)}
+  .kicker::before{content:"";width:26px;height:2px;background:var(--basilico)}
+  .hero h1{font-size:clamp(2.7rem,11vw,5.2rem);margin:1rem 0 1.2rem;letter-spacing:-.02em}
+  .hero p.lead{font-size:1.12rem;max-width:34ch;color:var(--testo);opacity:.9}
+  .hero-cta{display:flex;flex-wrap:wrap;gap:.9rem;margin-top:1.8rem;align-items:center}
+  .hero-cta .small{font-size:.85rem;font-weight:700;color:var(--basilico)}
+  .hero-img-wrap{position:relative;padding-bottom:18px}
+  .hero-img{border-radius:var(--r);overflow:hidden;box-shadow:0 24px 50px var(--ombra);aspect-ratio:4/3;background:var(--crema-scura)}
+  .hero-img img{width:100%;height:100%;object-fit:cover}
+  .badge{
+    position:absolute;bottom:-18px;left:18px;background:var(--crema);
+    border:2px solid var(--pomodoro);border-radius:14px;padding:.55rem .9rem;
+    font-family:'Fraunces';font-weight:800;color:var(--pomodoro);box-shadow:0 8px 20px var(--ombra);
+    font-size:.95rem;display:flex;flex-direction:column;line-height:1.1;text-align:center;
+  }
+  .badge span{font-family:'Mulish';font-size:.6rem;letter-spacing:.12em;text-transform:uppercase;color:var(--basilico);font-weight:800}
+
+  /* striscia */
+  .strip{background:var(--basilico);color:var(--crema);font-weight:700;font-size:.85rem;letter-spacing:.05em}
+  .strip-inner{display:flex;flex-wrap:wrap;justify-content:center;gap:1.6rem 2.4rem;padding:.95rem 1rem;text-align:center}
+  .strip span{display:inline-flex;align-items:center;gap:.5rem}
+
+  /* ---------- SEZIONI ---------- */
+  section{padding:4.5rem 0}
+  .head{text-align:center;max-width:42rem;margin:0 auto 2.8rem}
+  .head h2{font-size:clamp(2rem,7vw,3rem);margin:.6rem 0}
+  .head p{opacity:.85}
+
+  /* ---------- MENU ---------- */
+  .menu-cats{display:grid;gap:2.4rem}
+  .cat-title{display:flex;align-items:baseline;gap:.8rem;margin-bottom:1.2rem}
+  .cat-title h3{font-size:1.5rem;color:var(--pomodoro);white-space:nowrap}
+  .cat-title .line{flex:1;height:1px;background:repeating-linear-gradient(90deg,var(--crema-scura) 0 6px,transparent 6px 12px)}
+  .dish{display:flex;align-items:baseline;gap:.6rem;padding:.7rem 0;border-bottom:1px dashed var(--crema-scura)}
+  .dish:last-child{border-bottom:none}
+  .dish .d-name{font-weight:800;color:var(--carbone)}
+  .dish .d-desc{font-size:.88rem;opacity:.8;display:block;font-weight:400;margin-top:.1rem}
+  .dish .dots{flex:1;border-bottom:2px dotted var(--crema-scura);transform:translateY(-3px)}
+  .dish .price{font-family:'Fraunces';font-weight:800;color:var(--basilico);font-size:1.05rem;white-space:nowrap}
+  .veg{font-size:.7rem;background:var(--basilico);color:var(--crema);padding:.05rem .4rem;border-radius:5px;font-weight:800;vertical-align:middle;margin-left:.35rem}
+
+  /* ---------- GALLERY ---------- */
+  #gallery{background:var(--crema-scura)}
+  .gal{display:grid;grid-template-columns:repeat(2,1fr);gap:.7rem}
+  .gal a{position:relative;border-radius:14px;overflow:hidden;aspect-ratio:1;background:var(--pomodoro);box-shadow:0 8px 20px var(--ombra)}
+  .gal a:first-child{grid-column:span 2;aspect-ratio:16/10}
+  .gal img{width:100%;height:100%;object-fit:cover;transition:transform .5s ease}
+  .gal a:hover img{transform:scale(1.07)}
+
+  /* ---------- RECENSIONI ---------- */
+  .reviews{display:grid;gap:1.4rem}
+  .rev{background:#fff;border-radius:var(--r);padding:1.8rem;box-shadow:0 12px 30px var(--ombra);position:relative;border-top:4px solid var(--pomodoro)}
+  .stars{color:#E5A100;letter-spacing:.15em;font-size:1.05rem;margin-bottom:.7rem}
+  .rev p{font-style:italic;font-family:'Fraunces';font-weight:400;font-size:1.08rem;color:var(--carbone)}
+  .rev .who{margin-top:1.1rem;font-weight:800;font-size:.92rem;display:flex;align-items:center;gap:.6rem}
+  .av{width:36px;height:36px;border-radius:50%;background:var(--basilico);color:var(--crema);display:grid;place-items:center;font-family:'Fraunces';font-weight:800}
+
+  /* ---------- CONTATTI ---------- */
+  #contatti{background:var(--carbone);color:var(--crema)}
+  #contatti h2{color:var(--crema)}
+  #contatti .head p{color:var(--crema-scura)}
+  .contact-grid{display:grid;gap:2rem}
+  .info-block{display:grid;gap:1.3rem}
+  .info-row{display:flex;gap:1rem;align-items:flex-start}
+  .ic{width:46px;height:46px;flex:none;border-radius:12px;background:rgba(251,241,221,.08);display:grid;place-items:center;font-size:1.3rem}
+  .info-row .lbl{font-size:.72rem;letter-spacing:.16em;text-transform:uppercase;color:var(--basilico);font-weight:800}
+  .info-row .val{font-size:1.1rem;font-weight:700}
+  .info-row .val a:hover{color:var(--pomodoro)}
+  .info-row .val.small{font-size:.95rem;font-weight:400;color:var(--crema-scura)}
+  .contact-cta{display:flex;flex-wrap:wrap;gap:.8rem;margin-top:.6rem}
+  .map{border-radius:var(--r);overflow:hidden;box-shadow:0 16px 40px rgba(0,0,0,.4);border:1px solid rgba(251,241,221,.15)}
+  .map iframe{width:100%;height:320px;border:0;display:block;filter:grayscale(.2)}
+
+  footer{background:var(--pomodoro-scuro);color:var(--crema);text-align:center;padding:2rem 1rem;font-size:.85rem}
+  footer .logo{justify-content:center;color:var(--crema);margin-bottom:.6rem}
+  footer .logo small{color:var(--crema-scura)}
+  footer .fnote{opacity:.7;margin-top:.5rem}
+
+  /* ---------- DESKTOP ---------- */
+  @media(min-width:760px){
+    body{font-size:18px}
+    .menu-links{display:flex}
+    .hero{padding:5rem 0 5.5rem}
+    .hero-grid{grid-template-columns:1.05fr .95fr;align-items:center}
+    .menu-cats{grid-template-columns:1fr 1fr;gap:2rem 3.5rem}
+    .gal{grid-template-columns:repeat(4,1fr)}
+    .gal a:first-child{grid-column:span 2;grid-row:span 2;aspect-ratio:1}
+    .reviews{grid-template-columns:repeat(3,1fr)}
+    .contact-grid{grid-template-columns:1fr 1fr;align-items:center;gap:3rem}
+    .map iframe{height:420px}
+  }
+
+  /* reveal */
+  .reveal{opacity:0;transform:translateY(24px);transition:opacity .7s ease,transform .7s ease}
+  .reveal.in{opacity:1;transform:none}
+  @media(prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap nav">
+    <a href="#top" class="logo">Da Mario <small>Rivoli · dal&nbsp;1987</small></a>
+    <nav class="menu-links">
+      <a href="#menu">Menù</a>
+      <a href="#gallery">Gallery</a>
+      <a href="#recensioni">Recensioni</a>
+      <a href="#contatti">Contatti</a>
+    </nav>
+    <a href="#contatti" class="btn">Prenota un tavolo</a>
+  </div>
+</header>
+
+<!-- HERO -->
+<section class="hero" id="top">
+  <div class="wrap hero-grid">
+    <div class="reveal">
+      <span class="kicker">Forno a legna · Pizzeria di famiglia</span>
+      <h1>Dove l'impasto<br>profuma <span class="em">di casa</span>.</h1>
+      <p class="lead">Lievitazione di 48 ore, mozzarella che fila e quel sapore che ti riporta alla domenica dalla nonna. Nel cuore di Rivoli, dal 1987.</p>
+      <div class="hero-cta">
+        <a href="#contatti" class="btn">🍕 Prenota un tavolo</a>
+        <a href="#menu" class="small">Sfoglia il menù →</a>
+      </div>
+    </div>
+    <div class="hero-img-wrap reveal">
+      <div class="hero-img">
+        <img src="https://images.unsplash.com/photo-1574071318508-1cdbab80d002?w=900&q=80&auto=format&fit=crop" alt="Pizza margherita appena sfornata" loading="eager"
+             onerror="this.style.display='none';this.parentElement.style.background='linear-gradient(135deg,#C5362B,#9E2820)'">
+      </div>
+      <div class="badge">4.8 <span>★ su 600+ recensioni</span></div>
+    </div>
+  </div>
+</section>
+
+<div class="strip">
+  <div class="strip-inner">
+    <span>🌾 Impasto 48h</span>
+    <span>🔥 Forno a legna</span>
+    <span>🧀 Mozzarella di bufala</span>
+    <span>🍅 Prodotti del territorio</span>
+  </div>
+</div>
+
+<!-- MENU -->
+<section id="menu">
+  <div class="wrap">
+    <div class="head reveal">
+      <span class="kicker" style="justify-content:center">Il nostro menù</span>
+      <h2>Le pizze di <span class="em">Mario</span></h2>
+      <p>Una piccola selezione delle nostre preferite. In pizzeria trovi la carta completa, fra rosse, bianche e proposte del giorno.</p>
+    </div>
+
+    <div class="menu-cats">
+      <div class="reveal">
+        <div class="cat-title"><h3>Le Classiche</h3><span class="line"></span></div>
+        <div class="dish"><div><span class="d-name">Marinara</span><span class="d-desc">Pomodoro San Marzano, aglio, origano, basilico</span></div><span class="dots"></span><span class="price">€6,50</span></div>
+        <div class="dish"><div><span class="d-name">Margherita</span><span class="d-desc">Pomodoro, fiordilatte, basilico, olio EVO</span></div><span class="dots"></span><span class="price">€7,50</span></div>
+        <div class="dish"><div><span class="d-name">Diavola</span><span class="d-desc">Pomodoro, fiordilatte, salame piccante</span></div><span class="dots"></span><span class="price">€9,00</span></div>
+        <div class="dish"><div><span class="d-name">Capricciosa</span><span class="d-desc">Prosciutto cotto, funghi, carciofi, olive</span></div><span class="dots"></span><span class="price">€10,50</span></div>
+      </div>
+
+      <div class="reveal">
+        <div class="cat-title"><h3>Le Speciali</h3><span class="line"></span></div>
+        <div class="dish"><div><span class="d-name">La Mario</span><span class="d-desc">Bufala, datterino giallo, 'nduja, basilico fritto</span></div><span class="dots"></span><span class="price">€12,50</span></div>
+        <div class="dish"><div><span class="d-name">Boscaiola</span><span class="d-desc">Fiordilatte, funghi porcini, salsiccia di Bra</span></div><span class="dots"></span><span class="price">€12,00</span></div>
+        <div class="dish"><div><span class="d-name">Ortolana <span class="veg">VEG</span></span><span class="d-desc">Verdure di stagione grigliate, scaglie di grana</span></div><span class="dots"></span><span class="price">€10,00</span></div>
+        <div class="dish"><div><span class="d-name">Bufalina <span class="veg">VEG</span></span><span class="d-desc">Pomodoro, mozzarella di bufala DOP, basilico</span></div><span class="dots"></span><span class="price">€11,00</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- GALLERY -->
+<section id="gallery">
+  <div class="wrap">
+    <div class="head reveal">
+      <span class="kicker" style="justify-content:center">In pizzeria</span>
+      <h2>Un assaggio <span class="em">d'atmosfera</span></h2>
+    </div>
+    <div class="gal reveal">
+      <a href="#contatti"><img src="https://images.unsplash.com/photo-1513104890138-7c749659a591?w=900&q=80&auto=format&fit=crop" alt="Pizza con basilico" loading="lazy" onerror="this.parentElement.style.background='#C5362B';this.remove()"></a>
+      <a href="#contatti"><img src="https://images.unsplash.com/photo-1593504049359-74330189a345?w=600&q=80&auto=format&fit=crop" alt="Forno a legna" loading="lazy" onerror="this.parentElement.style.background='#9E2820';this.remove()"></a>
+      <a href="#contatti"><img src="https://images.unsplash.com/photo-1571997478779-2adcbbe9ab2f?w=600&q=80&auto=format&fit=crop" alt="Tavola apparecchiata" loading="lazy" onerror="this.parentElement.style.background='#3F6B43';this.remove()"></a>
+      <a href="#contatti"><img src="https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?w=600&q=80&auto=format&fit=crop" alt="Ingredienti freschi" loading="lazy" onerror="this.parentElement.style.background='#2E5234';this.remove()"></a>
+      <a href="#contatti"><img src="https://images.unsplash.com/photo-1604382354936-07c5d9983bd3?w=600&q=80&auto=format&fit=crop" alt="Pizza in cottura" loading="lazy" onerror="this.parentElement.style.background='#C5362B';this.remove()"></a>
+    </div>
+  </div>
+</section>
+
+<!-- RECENSIONI -->
+<section id="recensioni">
+  <div class="wrap">
+    <div class="head reveal">
+      <span class="kicker" style="justify-content:center">Dicono di noi</span>
+      <h2>Le parole <span class="em">dei clienti</span></h2>
+    </div>
+    <div class="reviews">
+      <div class="rev reveal">
+        <div class="stars">★★★★★</div>
+        <p>"La margherita migliore che abbia mai mangiato fuori Napoli. Cornicione alto e leggero, ti senti subito a casa."</p>
+        <div class="who"><span class="av">G</span> Giulia R.</div>
+      </div>
+      <div class="rev reveal">
+        <div class="stars">★★★★★</div>
+        <p>"Veniamo ogni venerdì in famiglia. Mario ti accoglie come uno di casa e i bambini vanno matti per la sua Diavola."</p>
+        <div class="who"><span class="av">L</span> Luca M.</div>
+      </div>
+      <div class="rev reveal">
+        <div class="stars">★★★★★</div>
+        <p>"Ingredienti veri, prezzi onesti, atmosfera calorosa. La 'La Mario' con la 'nduja è una bomba. Tornerò di sicuro."</p>
+        <div class="who"><span class="av">F</span> Francesca D.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTATTI -->
+<section id="contatti">
+  <div class="wrap">
+    <div class="head reveal">
+      <span class="kicker" style="justify-content:center">Ti aspettiamo</span>
+      <h2>Prenota il tuo <span class="em">tavolo</span></h2>
+      <p>Chiamaci o scrivici su WhatsApp: rispondiamo volentieri. Per i weekend ti consigliamo di prenotare con un po' di anticipo.</p>
+    </div>
+
+    <div class="contact-grid">
+      <div class="info-block reveal">
+        <div class="info-row">
+          <div class="ic">📞</div>
+          <div><div class="lbl">Telefono</div><div class="val"><a href="tel:+390119876543">011 987 6543</a></div></div>
+        </div>
+        <div class="info-row">
+          <div class="ic">💬</div>
+          <div><div class="lbl">WhatsApp</div><div class="val"><a href="https://wa.me/393331234567" target="_blank" rel="noopener">+39 333 123 4567</a></div></div>
+        </div>
+        <div class="info-row">
+          <div class="ic">📍</div>
+          <div><div class="lbl">Dove siamo</div><div class="val">Via Roma 12, 10098 Rivoli (TO)</div></div>
+        </div>
+        <div class="info-row">
+          <div class="ic">🕒</div>
+          <div><div class="lbl">Orari</div><div class="val small">Mar–Dom · 19:00 – 23:30<br>Lunedì chiuso</div></div>
+        </div>
+        <div class="contact-cta">
+          <a href="tel:+390119876543" class="btn">📞 Chiama ora</a>
+          <a href="https://wa.me/393331234567?text=Ciao%20Da%20Mario!%20Vorrei%20prenotare%20un%20tavolo" target="_blank" rel="noopener" class="btn btn-verde">💬 Scrivici su WhatsApp</a>
+        </div>
+      </div>
+
+      <div class="map reveal">
+        <iframe
+          src="https://www.google.com/maps?q=Via+Roma+12+Rivoli+TO&output=embed"
+          loading="lazy" referrerpolicy="no-referrer-when-downgrade"
+          title="Mappa Da Mario, Rivoli"></iframe>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="logo">Da Mario <small>Rivoli · dal 1987</small></div>
+  <div>Via Roma 12, 10098 Rivoli (TO) · 011 987 6543</div>
+  <div class="fnote">© 2026 Pizzeria Da Mario · Tutti i diritti riservati · P.IVA 00000000000</div>
+</footer>
+
+<script>
+  // reveal on scroll
+  const io=new IntersectionObserver((es)=>{
+    es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})
+  },{threshold:.12});
+  document.querySelectorAll('.reveal').forEach((el,i)=>{
+    el.style.transitionDelay=(i%4*60)+'ms';
+    io.observe(el);
+  });
+</script>
+</body>
+</html>
